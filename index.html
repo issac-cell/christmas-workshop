@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>圣诞礼物工坊</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #10182E; overflow: hidden; }
+  #game { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #toast {
+    position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%);
+    background: rgba(16, 24, 46, 0.92); color: #FFFFFF; padding: 10px 18px;
+    border-radius: 20px; font-size: 14px; font-family: sans-serif;
+    opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 10;
+    max-width: 80vw; text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="toast"></div>
+<script>
+  // 极简 CommonJS 垫片：让小游戏版 core/render 原样在浏览器运行
+  var __mods = {};
+  function __def(name, fn) {
+    var m = { exports: {} };
+    fn(m, m.exports, function (r) { return __mods[r.replace('./', '')]; });
+    __mods[name] = m.exports;
+  }
+</script>
+<script src="js/core.js"></script>
+<script src="js/adapter-web.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
